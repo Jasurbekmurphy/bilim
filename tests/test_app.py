@@ -98,6 +98,19 @@ def test_landing_and_registration(app_module):
     assert db.execute("SELECT COUNT(*) FROM users WHERE role = 'student'").fetchone() == (1,)
 
 
+def test_metrika_only_on_open_and_catalog_pages(app_module):
+    c = app_module.app.test_client()
+    tag = "mc.yandex.ru/metrika/tag.js?id=116590147"
+    assert tag in c.get("/").text
+    # parol yoziladigan sahifalarda tashqi skript bo'lmaydi
+    assert "mc.yandex.ru" not in c.get("/login").text
+    assert "mc.yandex.ru" not in c.get("/royxatdan-otish").text
+    post(c, "/royxatdan-otish", {"role": "student", "full_name": "Rahimov Azizbek", "username": "aziz",
+                                 "group_name": "MS-21", "password": "secret1", "password2": "secret1"})
+    assert tag in c.get("/resurslar").text
+    assert "mc.yandex.ru" not in c.get("/profil").text
+
+
 def test_telegram_link_and_password_reset(app_module, monkeypatch):
     A = app_module
     sent = []
