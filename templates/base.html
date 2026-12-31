@@ -16,6 +16,17 @@
 (() => { let t; try { t = localStorage.getItem('theme'); } catch (e) {}
   document.documentElement.dataset.theme = t || (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'); })();
 </script>
+{# Yandex Metrika: kirganlar soni. Parol yoziladigan, profil va admin sahifalariga qo'yilmaydi #}
+{% if request.endpoint in ('landing', 'index', 'resource', 'teacher_rating') %}
+<script>
+if (/^(www\.)?bilimbase\.uz$/.test(location.hostname)) {
+  (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};m[i].l=1*new Date();
+  k=e.createElement(t);a=e.getElementsByTagName(t)[0];k.async=1;k.src=r;a.parentNode.insertBefore(k,a)})
+  (window,document,"script","https://mc.yandex.ru/metrika/tag.js?id=116590147","ym");
+  ym(116590147, "init", {ssr: true, clickmap: false, trackLinks: true, accurateTrackBounce: true, referrer: document.referrer, url: location.href});
+}
+</script>
+{% endif %}
 </head>
 {% set u = current_user() %}
 <body class="{{ 'has-side' if u }}">
